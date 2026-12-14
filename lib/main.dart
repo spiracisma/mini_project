@@ -27,7 +27,15 @@ class WelcomeScreen extends StatelessWidget {
         children: [
           Image.asset('assets/picc.jpg', fit: BoxFit.cover),
           Container(color: Colors.black.withValues(alpha: 0.35)),
-          Container(height: 280, color: const Color(0xFF0B5A8C)),
+          Positioned(
+            top: 0,
+           left: 0,
+           right: 0,
+           height: 280,
+           child: Container(
+            color: const Color(0xFF0B5A8C),
+           ),
+         ),
           Positioned(
             top: -40,
             right: -40,
