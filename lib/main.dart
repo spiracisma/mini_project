@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 void main() {
   runApp(const MyApp());
@@ -25,63 +26,102 @@ class WelcomeScreen extends StatelessWidget {
       body: Stack(
         fit: StackFit.expand,
         children: [
-          Image.asset('assets/picc.jpg', fit: BoxFit.cover),
+           Image.asset('assets/athleteImage.jpg', fit: BoxFit.cover),
           Container(color: Colors.black.withValues(alpha: 0.35)),
           Positioned(
             top: 0,
            left: 0,
            right: 0,
-           height: 280,
+           height: 300,
            child: Container(
-            color: const Color(0xFF0B5A8C),
+            decoration: const BoxDecoration(
+              color: Color(0xFF0F5E83),
+              borderRadius : BorderRadius.only(
+                bottomLeft: Radius.circular(50),
+                bottomRight: Radius.circular(50),
+              )
+            )
            ),
          ),
+         
           Positioned(
-            top: -40,
-            right: -40,
+            top: -26,
+            right: -115,
             child: Container(
-              width: 160,
-              height: 160,
-              decoration: const BoxDecoration(
-                color: Color(0xFF1C7FB8),
-                shape: BoxShape.circle,
+              width: 311,
+              height: 276,
+              decoration:  BoxDecoration(
+                color: const Color(0xFF4FB3DA),
+                borderRadius : BorderRadius.all(
+                  Radius.elliptical(311,276),
+                )
               ),
             ),
           ),
-          const Positioned(
-            top: 80,
-            left: 24,
+           Positioned(
+            top: 24,
+            left: 17,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'PULSE',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 48,
-                    fontWeight: FontWeight.w900,
+                  style: GoogleFonts.bebasNeue(
+                    color:  const Color(0xFFFFFFFF),
+                    fontSize: 96,
+                    fontWeight: FontWeight.w400,
+                    height: 1.0,
+                    letterSpacing: 0,
                   ),
                 ),
-                SizedBox(height: 8),
-                Text(
-                  'show up\neven on\nslow days',
-                  style: TextStyle(color: Colors.white, fontSize: 22),
-                ),
+                SizedBox(height: 30),
+                
+                SizedBox(
+                  width: 162,
+                  child: Text(
+                    'show up even on slow days',
+                    style: GoogleFonts.inter(
+                      color: const Color(0xFFFFFFFF),
+                      fontSize: 32,
+                      fontWeight: FontWeight.w400,
+                      height: 1.0,
+                      letterSpacing: 0,
+                    )
+                  )
+                )
               ],
             ),
           ),
           Positioned(
             bottom: 40,
-            left: 24,
-            right: 24,
-            child: ElevatedButton(
-              onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF0B5A8C),
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 16),
+            left: 0,
+            right: 0,
+            child: Center(
+              child: SizedBox(
+                width: 281,
+                height: 50,
+                child: ElevatedButton(
+                  onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF0F5E83),
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                  ),
+                  child:  Text(
+                    'START THE TRIP',
+                    style: GoogleFonts.inter(
+                      color: const Color(0xFFFFFFFF),
+                      fontSize: 20,
+                      fontWeight: FontWeight.w400,
+                      height: 1.0,
+                      letterSpacing: 0,
+                    ),
+                  )
+                ),
               ),
-              child: const Text('START THE TRIP'),
             ),
           ),
         ],
