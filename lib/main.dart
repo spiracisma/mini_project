@@ -23,7 +23,7 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Stack(
-        fit: StackFit.expand,
+
         children: [
           Image.asset('assets/picc.jpg', fit: BoxFit.cover),
           Container(color: Colors.black.withValues(alpha: 0.35)),
