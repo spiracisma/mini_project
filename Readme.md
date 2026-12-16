@@ -3,6 +3,18 @@
 
 ## VERSION Français \
 
+> **À lire en premier** : il n'y a pas de serveur en ligne. Chacun doit
+> **lancer le backend sur son propre PC** (voir les étapes plus bas), puis
+> appeler l'API à cette adresse depuis son front :
+>
+> **`http://127.0.0.1:8000`**
+>
+> - Créer un compte : `POST http://127.0.0.1:8000/signup`
+> - Se connecter : `POST http://127.0.0.1:8000/login`
+>
+> Garde le terminal du backend ouvert pendant que tu travailles sur le front.
+
+
 ## Prérequis
 
 - Python  (sur Windows, cocher "Add Python to PATH" à l'installation)
@@ -104,6 +116,18 @@ Documentation interactive de l'API : http://127.0.0.1:8000/docs
 
 ----------------------------------------------------------------------------------------------------------------------
 ## ENGLISH VERSION /
+
+> **Read this first**: there is no online server. Everyone must **run the
+> backend on their own PC** (see the steps below), then call the API from
+> their front end at this address:
+>
+> **`http://127.0.0.1:8000`**
+>
+> - Create an account: `POST http://127.0.0.1:8000/signup`
+> - Log in: `POST http://127.0.0.1:8000/login`
+>
+> Keep the backend terminal open while you work on the front end.
+
 
 ## Prerequisites
 
