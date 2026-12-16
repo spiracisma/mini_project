@@ -22,17 +22,28 @@ class WelcomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       body: Stack(
         fit: StackFit.expand,
         children: [
-           Image.asset('assets/athleteImage.jpg', fit: BoxFit.cover),
+           Positioned(
+            top: screenHeight * 0.22,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child:Image.asset(
+              'assets/athleteImage.jpg',
+              fit: BoxFit.cover,
+              alignment: Alignment.topCenter,
+            ),
+           ),
           Container(color: Colors.black.withValues(alpha: 0.35)),
           Positioned(
             top: 0,
            left: 0,
            right: 0,
-           height: 300,
+           height: screenHeight * 0.34,
            child: Container(
             decoration: const BoxDecoration(
               color: Color(0xFF0F5E83),
@@ -93,7 +104,7 @@ class WelcomeScreen extends StatelessWidget {
             ),
           ),
           Positioned(
-            bottom: 40,
+            bottom: 114,
             left: 0,
             right: 0,
             child: Center(
