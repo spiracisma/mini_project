@@ -43,7 +43,7 @@ class WelcomeScreen extends StatelessWidget {
             top: 0,
            left: 0,
            right: 0,
-           height: screenHeight * 0.34,
+           height: screenHeight * 0.40,
            child: Container(
             decoration: const BoxDecoration(
               color: Color(0xFF0F5E83),
