@@ -25,7 +25,7 @@ class WelcomeScreen extends StatelessWidget {
     final screenHeight = MediaQuery.of(context).size.height;
     return Scaffold(
       body: Stack(
-        fit: StackFit.expand,
+
         children: [
            Positioned(
             top: screenHeight * 0.22,
