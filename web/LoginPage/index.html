@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="screen">
+
+    <section class="hero">
+      <div class="column">
+        <header class="topbar">
+          <p class="topbar__text">new here?</p>
+          <a class="btn-signup" id="signupLink" href="#">Sign Up</a>
+        </header>
+      </div>
+
+      <hr class="hero__line">
+
+      <div class="column">
+        <h1 class="title">Welcome Back</h1>
+        <p class="subtitle">Log in to continue your gym journey</p>
+
+       <form class="form" id="loginForm" novalidate>
+
+  <div class="field-wrap">
+    <label class="sr-only" for="email">Email address</label>
+    <img
+      class="field-icon field-icon--mail"
+      src="images/download (1) (2).png"
+      alt=""
+      aria-hidden="true"
+    >
+    <input
+      class="field"
+      type="email"
+      id="email"
+      name="email"
+      placeholder="enter address"
+      autocomplete="email"
+      inputmode="email"
+      aria-describedby="formMessage"
+    >
+  </div>
+
+  <div class="field-wrap">
+    <label class="sr-only" for="password">Password</label>
+    <img
+      class="field-icon field-icon--lock"
+      src="images/Black Lock Icon, Black Lock, Icon PNG and Vector with Transparent Background for Free Download (1).png"
+      alt=""
+      aria-hidden="true"
+    >
+    <input
+      class="field"
+      type="password"
+      id="password"
+      name="password"
+      placeholder="enter password"
+      autocomplete="current-password"
+      aria-describedby="formMessage"
+    >
+  </div>
+
+  <p class="form__message" id="formMessage" role="alert" aria-live="polite"></p>
+</form>
+      </div>
+    </section>
+
+    <div class="lower">
+      <div class="column">
+        <button class="btn-login" type="submit" form="loginForm">Log in →</button>
+        <p class="divider-text">or continue with</p>
+      </div>
+
+      <div class="column lower__bottom">
+        <div class="socials">
+          <button class="social" type="button" aria-label="Continue with Facebook">
+            <img class="social__img social__img--facebook" src="images/Facebook logo (1).jpg" alt="">
+          </button>
+          <button class="social" type="button" aria-label="Continue with Google">
+            <img class="social__img social__img--google" src="images/download (2).jpg" alt="">
+          </button>
+          <button class="social" type="button" aria-label="Continue with Apple">
+            <img class="social__img social__img--apple" src="images/Apple inc _ Apple computer logo, Apple logo design, Apple wallpaper iphone (1).jpg" alt="">
+          </button>
+        </div>
+
+        <p class="tagline">fit mind     |     fit body     |     fit life</p>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

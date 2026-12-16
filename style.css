@@ -1,0 +1,163 @@
+header{
+    color: #46004b;
+    background-color:#f89aff;
+    padding: 10px;
+    text-align: center;
+    font-family: Georgia;
+    position: fixed;
+    width: 100%;
+    z-index: 1;
+    top: 0px;
+    left: 0px;
+}
+.banner img{
+    width: 100%;
+}
+.banner{
+    position: relative;
+}
+.banner .welcome{
+    position: absolute;
+    left: 5%;
+    top: 15%;
+    color: #46004b;
+    font-family: cursive;
+    font-size: 40px;
+}
+nav{
+    padding: 10px;
+    background-color: #fccdff;
+    position: sticky;
+    top: 118px;
+}
+nav ul{
+    white-space: nowrap;
+    max-width: 5200px;
+    margin 0 auto;
+    text-align: center;
+}
+nav li{
+    width: 40%;
+    display: inline-block;
+    font-size: 24px;
+}
+header h1{
+    border: 10px solid #ffffff;
+    display: inline-block;
+    border-radius:26px;
+}
+main{
+    max-width: 100%;
+    width: 1200px;
+    margin: 80px auto;
+    padding 0 40px;
+    box-sizing: border-box;
+}
+article h2{
+    color: #f89aff;
+    font-size: 40px;
+}
+article p{
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    line-height: 2em;
+}
+li{
+    list-style-type: none;
+}
+.images{
+    text-align: center;
+}
+.images li{
+    display: inline-block;
+    width: 40%;
+    margin: 20px 20px;
+}
+.images li img{
+    max-width: 100%;
+}
+.join{
+    text-align: center;
+    background-color: #e0aed5bc;
+}
+.join h2{
+    color: #9a2382;
+    font-size: 36px;
+}
+form input{
+    font-size: 26px;
+    border-radius: 36px;
+    border: 4px solid white;
+}
+form{
+    font-size: 26px;
+}
+footer{
+    text-align: center;
+    padding: 10px;
+    background-color:#f89aff;
+    color: #46004b;
+}
+body{
+    color: #46004b;
+}
+a{
+    transition: font-size 0.3s ease;
+}
+a:hover{
+    font-size: 30px;
+}
+@media screen and (max-width:1400px) {
+    .banner .welcome h2{
+        font-size:40px;
+    }
+}
+@media screen and (max-width:850px) {
+    .banner .welcome h2{
+        font-size: 30px;
+    }
+    nav li{
+        font-size: 18px;
+    }
+    header{
+        padding: 2px;
+    }
+}
+@media screen and (max-width:650px) {
+    .banner .welcome h2{
+        font-size: 25px;
+    }
+    .banner .welcome{
+        top: 25%;
+    }
+    header{
+        padding: 0.5px;
+    }
+}
+@media screen and (max-width:450px) {
+    .banner .welcome h2{
+        font-size: 18px;
+    }
+    .banner .welcome{
+        top: 40%;
+    }
+    nav li{
+        font-size: 12px;
+    }
+    header{
+        padding: 0px;
+    }
+}
+@media screen and (max-width:350px) {
+    .banner .welcome h2{
+        font-size: 12px;
+    }
+    .banner .welcome{
+        top: 55%;
+    }
+    nav li{
+        font-size: 8px;
+    }
+    header{
+        padding: 0px;
+    }
+}
