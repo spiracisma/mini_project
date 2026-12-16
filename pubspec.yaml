@@ -57,7 +57,7 @@ flutter:
 
  
   assets:
-    - assets/picc.jpg
+    - assets/athleteImage.jpg
     - assets/FaceBook.jpg
     - assets/apple.jpg
     - assets/google.jpg 
