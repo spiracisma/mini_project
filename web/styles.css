@@ -1,0 +1,43 @@
+h1{
+    text-align: center;
+    text-decoration: double;
+    color:blue;
+}
+h4{
+    font-weight: bolder;
+    text-align: center;
+    color: #0000ff79;
+    font-family:'Courier New', Courier, monospace;
+}
+img{
+    width: 350px;
+    height: 350px;
+}
+body{
+    background-color:#7a98fa;
+}
+p{
+    columns: 3;
+    column-gap: 20px;
+}
+div{
+    text-align: center;
+    font-size: 26px;
+}
+a{
+    
+}
+html{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+select{
+    width: 423PX;
+    height: 600px;
+}
+h6{
+    text-align: center;
+    color: #ffffff;
+}
+.hehe{
+    text-decoration: underline;
+}

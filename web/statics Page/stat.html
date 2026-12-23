@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal fitness activity and performance dashboard">
+  <title>Pulse — Fitness Statistics</title>
+
+  <link class="title_logo" rel="icon" type="image/jpeg" href="logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stat.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="stat.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Pulse home">
+          <img class="brand-mark" src="icon.png" alt="">
+        <span class="brand-name">PULSE<span>.</span>
+        </span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a href="#Overview" class="nav-link">
+          <i data-lucide="layout-dashboard"></i><span>Overview</span>
+        </a>
+        <a href="#statistics" class="nav-link">
+          <i data-lucide="chart-no-axes-combined"></i><span>Statistics</span>
+        </a>
+        <a href="#activity-log" class="nav-link">
+          <i data-lucide="footprints"></i><span>Activity</span>
+        </a>
+        <a href="#goals" class="nav-link">
+          <i data-lucide="target"></i><span>Goals</span>
+        </a>
+        <a href="#achievements" class="nav-link">
+          <i data-lucide="trophy"></i><span>Achievements</span>
+        </a>
+      </nav>
+      <div class="side-label side-label-bottom">PREFERENCES</div>
+      <nav class="side-nav">
+        <button class="nav-link nav-button" id="themeSideButton"><i data-lucide="sun-moon"></i><span>Appearance</span></button>
+        <a href="#help" class="nav-link"><i data-lucide="circle-help"></i><span>Help center</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div>
+            <a href="../web/SigninPage/index.html">
+              <button class="backToLogIn">Back To LogIn</button>
+            </a>
+          </div>
+        <div class="mini-profile">
+          <div class="avatar">Z</div>
+          <div><strong>Active member</strong><small>Personal account</small></div>
+          <i data-lucide="chevron-down"></i>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobileMenu" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Statistics</strong></div>
+        <div class="top-actions">
+          <div class="date-pill"><i data-lucide="calendar-days"></i><span id="todayLabel">Today</span></div>
+          <button class="icon-button theme-button" id="themeButton" aria-label="Switch color theme"><i data-lucide="sun"></i></button>
+          <div class="top-avatar">Z</div>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL PERFORMANCE</p>
+          <h1>Statistics <span class="heading-dot">.</span></h1>
+          <p class="page-subtitle">Understand your movement. Celebrate your progress.</p>
+        </div>
+        <button class="primary-button" id="addActivityTop"><i data-lucide="plus"></i> Add activity</button>
+      </section>
+
+      <section class="welcome-strip">
+        <div class="welcome-copy">
+          <span class="live-dot"></span><span class="eyebrow">ACTIVITY OVERVIEW</span>
+          <h2>Keep moving forward.</h2>
+          <p>Small steps add up to meaningful progress.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true"><i data-lucide="footprints"></i><span></span><span></span><span></span></div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div><h2>Activity summary</h2><p>Your key movement metrics</p></div>
+          <div class="segmented" role="group" aria-label="Statistics period">
+            <button class="period-button active" data-period="day">Day</button>
+            <button class="period-button" data-period="week">Week</button>
+            <button class="period-button" data-period="month">Month</button>
+          </div>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card accent-card">
+            <div class="metric-top"><span class="metric-icon"><i data-lucide="footprints"></i></span><span class="metric-trend positive"><i data-lucide="trending-up"></i> 8.4%</span></div>
+            <p class="metric-label">Steps</p><div class="metric-value" id="stepsValue">8,542 <small>steps</small></div>
+            <div class="progress-track"><span id="stepsProgress" style="width:85%"></span></div>
+            <p class="metric-foot"><span id="stepsGoalText">85%</span> of 10,000 daily goal</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon blue"><i data-lucide="map-pin"></i></span><span class="metric-trend positive"><i data-lucide="trending-up"></i> 5.2%</span></div>
+            <p class="metric-label">Distance</p><div class="metric-value" id="distanceValue">6.2 <small>km</small></div>
+            <p class="metric-foot">Walking and running distance</p>
+            <div class="sparkline"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon orange"><i data-lucide="flame"></i></span><span class="metric-trend positive"><i data-lucide="trending-up"></i> 3.1%</span></div>
+            <p class="metric-label">Calories burned</p><div class="metric-value" id="caloriesValue">420 <small>kcal</small></div>
+            <p class="metric-foot">Estimated activity energy</p>
+            <div class="sparkline orange-spark"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-icon purple"><i data-lucide="timer"></i></span><span class="metric-trend neutral">Today</span></div>
+            <p class="metric-label">Active time</p><div class="metric-value" id="activeValue">65 <small>min</small></div>
+            <p class="metric-foot">Time spent being active</p>
+            <div class="sparkline purple-spark"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="charts-grid section-block">
+        <article class="panel activity-panel">
+          <div class="panel-heading"><div><h2>Activity trends</h2><p>Steps recorded over time</p></div><span class="chart-legend"><i></i> Steps</span></div>
+          <div class="chart-wrap large-chart"><canvas id="activityChart" aria-label="Steps activity chart"></canvas></div>
+        </article>
+        <article class="panel goal-panel" id="goals">
+          <div class="panel-heading"><div><h2>Daily step goal</h2><p>Your progress today</p></div><button class="more-button" aria-label="More goal options"><i data-lucide="more-horizontal"></i></button></div>
+          <div class="goal-content">
+            <div class="goal-ring" id="goalRing"><div><strong id="goalPercent">85%</strong><small>completed</small></div></div>
+            <div class="goal-details"><strong id="goalSteps">8,542</strong><span>of 10,000 steps</span><p><i data-lucide="sparkles"></i> You're getting closer!</p></div>
+          </div>
+          <div class="goal-footer"><span>Daily target</span><strong>10,000 steps</strong></div>
+        </article>
+        <article class="panel health-panel">
+          <div class="panel-heading"><div><h2>Heart rate</h2><p>Illustrative resting / active trend</p></div><span class="health-value">72 <small>bpm avg.</small></span></div>
+          <div class="chart-wrap small-chart"><canvas id="heartChart" aria-label="Heart rate trend chart"></canvas></div>
+          <p class="panel-note"><span class="status-dot"></span> Sample data — not a live medical measurement</p>
+        </article>
+        <article class="panel health-panel">
+          <div class="panel-heading"><div><h2>Breathing rate</h2><p>Example breaths per minute</p></div><span class="health-value">16 <small>br/min</small></span></div>
+          <div class="breathing-visual"><div class="breath-wave"></div><div class="breath-number">16 <small>breaths / min</small></div></div>
+          <p class="panel-note"><span class="status-dot"></span> Sample data — connect a supported device for real readings</p>
+        </article>
+      </section>
+
+      <section class="bottom-grid section-block">
+        <article class="panel activity-log" id="activity-log">
+          <div class="panel-heading"><div><h2>Recent activities</h2><p>Your latest recorded movement</p></div><button class="text-button" id="viewAllActivities">View all</button></div>
+          <div class="activity-list" id="activityList">
+            <div class="activity-row"><span class="activity-type walk"><i data-lucide="footprints"></i></span><div class="activity-info"><strong>Morning walk</strong><small>Today · 08:30 AM</small></div><div class="activity-stat"><strong>2.4 km</strong><small>32 min</small></div></div>
+            <div class="activity-row"><span class="activity-type run"><i data-lucide="person-standing"></i></span><div class="activity-info"><strong>Easy run</strong><small>Yesterday · 06:15 PM</small></div><div class="activity-stat"><strong>3.1 km</strong><small>21 min</small></div></div>
+            <div class="activity-row"><span class="activity-type cycle"><i data-lucide="bike"></i></span><div class="activity-info"><strong>Outdoor cycling</strong><small>Monday · 05:40 PM</small></div><div class="activity-stat"><strong>8.5 km</strong><small>28 min</small></div></div>
+          </div>
+        </article>
+        <article class="panel awards-panel" id="achievements">
+          <div class="panel-heading"><div><h2>Achievements</h2><p>Milestones worth celebrating</p></div><i class="heading-trophy" data-lucide="trophy"></i></div>
+          <div class="award-list">
+            <div class="award-item"><span class="award-icon gold"><i data-lucide="medal"></i></span><div><strong>First 5K</strong><small>Complete 5,000 steps in a day</small></div><span class="earned">Earned</span></div>
+            <div class="award-item"><span class="award-icon teal"><i data-lucide="flame"></i></span><div><strong>Consistency starter</strong><small>Record activity on 3 days</small></div><span class="earned">Earned</span></div>
+            <div class="award-item locked"><span class="award-icon muted"><i data-lucide="trophy"></i></span><div><strong>10K milestone</strong><small>Reach 10,000 steps in a day</small></div><span class="locked-label">In progress</span></div>
+          </div>
+        </article>
+      </section>
+      <footer class="footer-note">Pulse Fitness · Demo dashboard · Activity values are illustrative</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="activityModal" aria-hidden="true">
+    <section class="activity-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><p class="eyebrow">LOG YOUR MOVEMENT</p><h2 id="modalTitle">Add activity</h2></div><button class="icon-button" id="closeModal" aria-label="Close"><i data-lucide="x"></i></button></div>
+      <form id="activityForm">
+        <label>Activity name<input name="name" type="text" placeholder="e.g. Evening walk" required maxlength="40"></label>
+        <div class="form-row">
+          <label>Activity type<select name="type"><option value="walk">Walking</option><option value="run">Running</option><option value="cycle">Cycling</option><option value="other">Other movement</option></select></label>
+          <label>Duration (minutes)<input name="duration" type="number" min="1" max="600" placeholder="30" required></label>
+        </div>
+        <div class="form-row">
+          <label>Distance (km)<input name="distance" type="number" min="0" max="500" step="0.1" placeholder="2.5" required></label>
+          <label>Steps (optional)<input name="steps" type="number" min="0" max="100000" placeholder="3000"></label>
+        </div>
+        <p class="form-hint">Your entry is saved in this browser only. Calorie and step estimates are not calculated from medical sensors.</p>
+        <button class="primary-button modal-submit" type="submit"><i data-lucide="save"></i> Save activity</button>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
