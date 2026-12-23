@@ -147,7 +147,7 @@ img {
 
 .field-wrap + .field-wrap {
   margin-top: 16px;            
-
+}
 .field-icon {
   position: absolute;
   top: 50%;
@@ -328,5 +328,4 @@ img {
   .lower__bottom {
     padding-bottom: 48px;
   }
-}
 }
